@@ -22,6 +22,8 @@ const field = (label, input, hint) => { input.id ||= `f${Math.random().toString(
 const act = (label, cls, work) => { const b = h('button', { type: 'button', className: `btn ${cls}` }, label); b.addEventListener('click', async () => { if (b.disabled) return; b.disabled = true; try { await work(); } catch (e) { toast(e.message, true); } b.disabled = false; }); return b; };
 
 const KEY = 'nexora.admin';
+/** صفحة GitHub بالصلاحية جاهزة، ويبقى على المبرمج اختيار المستودعين. */
+const NEW_TOKEN = 'https://github.com/settings/personal-access-tokens/new?name=NEXORA+Admin&target_name=apexseciq&contents=write';
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 let store = null, tab = 'subscribers', query = '', filter = 'all';
 
@@ -34,6 +36,7 @@ function gate(message = '') {
   const button = h('button', { className: 'btn main', type: 'submit' }, 'دخول');
   const form = h('form', { className: 'stack' }, h('div', {}, h('h1', {}, 'إدارة NEXORA ERP'), h('p', { className: 'muted' }, 'لفريق البرمجة فقط')), error,
     !known && field('مفتاح GitHub', token, 'Fine-grained token لمستودعي nexora-updates وnexora-admin بصلاحية Contents: Read and write. يُحفظ على هذا الجهاز مشفّراً بكلمة السر.'),
+    !known && h('a', { className: 'btn', href: NEW_TOKEN, target: '_blank', rel: 'noreferrer' }, 'أنشئ مفتاحاً من GitHub'),
     field('كلمة السر', pass), h('div', { className: 'row' }, button, known && h('button', { type: 'button', className: 'btn quiet', onclick: () => { localStorage.removeItem(KEY); gate(); } }, 'مفتاح GitHub آخر')));
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); button.disabled = true; button.textContent = 'جارٍ الفتح'; error.hidden = true;
